@@ -103,6 +103,14 @@
       text-align: left; font-size: 13px; }
     body.route-focus .header p { display: none; }
 
+    .route-card { width: 100%; }
+    .leaflet-tooltip.parking-name-tooltip {
+      background: transparent; border: 0; box-shadow: none; padding: 0;
+      color: #1a2b4c; font-size: 12px; font-weight: 700;
+      white-space: normal; max-width: 180px; pointer-events: none;
+      text-shadow: -1px 0 #fff, 1px 0 #fff, 0 -1px #fff, 0 1px #fff;
+    }
+    .leaflet-tooltip.parking-name-tooltip::before { display: none; }
   </style>
 </head>
 <body>
@@ -267,12 +275,11 @@
           color: '#0284c7',
           fillColor: '#38bdf8',
           polygon: [
-            [22.3034384, 114.2513733],
-            [22.3046417, 114.2527548],
-            [22.304431, 114.2529826],
-            [22.3032174, 114.2515717],
-            [22.3032208, 114.2515717],
-            [22.3034384, 114.2513733]
+             [22.3040955, 114.2523022],
+              [22.3039835, 114.2524259],
+              [22.3044516, 114.2529702],
+              [22.3045635, 114.252852],
+              [22.3040955, 114.2523022]
           ],
           path: [
             [22.30448, 114.25295],
@@ -316,17 +323,17 @@
             {
               coords: [22.30448, 114.25295],
               text: {
-                'zh-HK': '調景嶺站A2出口出發',
-                'zh-CN': '调景岭站A2出口出发',
-                'en': 'Start from Tiu Keng Leng Station Exit A2'
+                'zh-HK': '調景嶺站(A2出口)出發',
+                'zh-CN': '调景岭站(A2出口)出发',
+                'en': 'Start from Tiu Keng Leng Station (Exit A2)'
               }
             },
             {
               coords: [22.30580, 114.25746],
               text: {
-                'zh-HK': '到達入境事務處總部入口',
-                'zh-CN': '到达入境事务处总部入口',
-                'en': 'Arrived at the entrance of Immigration Headquarters'
+                'zh-HK': '到達入境事務處總部(行政大樓)入口',
+                'zh-CN': '到达入境事务处总部(行政大楼)入口',
+                'en': 'Arrived at the entrance of Immigration Headquarters (Administration Tower)'
               }
             },
             {
@@ -352,14 +359,14 @@
         {
           id: 'bus-poyap2',
           name: {
-            'zh-HK': '寶邑路站 (入境事務處總部外) - 途經路線：九巴:96, 290E, 290X; 城巴:795X, A28X, E22A, E22S, 專線小巴:108A, 116',
-            'zh-CN': '宝邑路站 (入境事务处总部外) - 途经路线：九巴:96, 290E, 290X; 城巴:795X, A28X, E22A, E22S, 专线小巴:108A, 116',
-            'en': 'Po Yap Road (Outside Immigration Headquarters) - Routes: KMB:96, 290E, 290X; Citybus:795X, A28X, E22A, E22S; Minibus: 108A, 116'
+            'zh-HK': '寶邑路站 (入境事務處總部外) - 途經路線：九巴:96, 290E, 290X; 城巴:795X, E22A; 專線小巴:116',
+            'zh-CN': '宝邑路站 (入境事务处总部外) - 途经路线：九巴:96, 290E, 290X; 城巴:795X, E22A; 专线小巴:116',
+            'en': 'Po Yap Road (Outside Immigration Headquarters) - Routes: KMB:96, 290E, 290X; Citybus:795X, E22A; Minibus:116'
           },
           desc: {
-            'zh-HK': '途經路線：九巴:96, 290E, 290X; 城巴:795X, A28X, E22A, E22S, 專線小巴:108A, 116',
-            'zh-CN': '途经路线：九巴:96, 290E, 290X; 城巴:795X, A28X, E22A, E22S, 专线小巴:108A, 116',
-            'en': 'Routes: KMB:96, 290E, 290X; Citybus:795X, A28X, E22A, E22S; Minibus: 108A, 116'
+            'zh-HK': '途經路線：九巴:96, 290E, 290X; 城巴:795X, E22A; 專線小巴:116',
+            'zh-CN': '途经路线：九巴:96, 290E, 290X; 城巴:795X, E22A; 专线小巴:116',
+            'en': 'Routes: KMB:96, 290E, 290X; Citybus:795X, E22A; Minibus:116'
           },
           path: [
             [22.30591, 114.25727],
@@ -377,15 +384,15 @@
           id: 'bus-king-ling-road',
         
           name: {
-            'zh-HK': '景嶺路 - 途經路線：九巴:; 城巴:792M; 專線小巴:',
-            'zh-CN': '景岭路 - 途经路线：九巴:; 城巴:792M; 专线小巴:',
-            'en': 'King Ling Road - Routes: KMB:; Citybus:792M; Minibus:'
+            'zh-HK': '景嶺路巴士站 - 途經路線：城巴:792M',
+            'zh-CN': '景岭路巴士站 - 途经路线：城巴:792M',
+            'en': 'King Ling Road Bus Stop - Routes: Citybus:792M'
           },
         
           desc: {
-            'zh-HK': '途經路線：九巴:; 城巴:792M; 專線小巴:',
-            'zh-CN': '途经路线：九巴:; 城巴:792M; 专线小巴:',
-            'en': 'Routes: KMB:; Citybus:792M; Minibus:'
+            'zh-HK': '途經路線：城巴:792M',
+            'zh-CN': '途经路线：城巴:792M',
+            'en': 'Routes: Citybus:792M'
           },
         
           path: [
@@ -438,41 +445,41 @@
             {
               coords: [22.305309, 114.252920],
               text: {
-                'zh-HK': '由景嶺路巴士／小巴站出發 ',
+                'zh-HK': '由景嶺路巴士站出發 ',
                 'zh-CN': '由景岭路公交站出发',
                 'en': 'Start from the King Ling Road bus/minibus stop'
               }
             },
-            {
-              coords: [22.30458, 114.25365],
+             {
+              coords: [22.30580, 114.25746],
               text: {
-                'zh-HK': '沿地圖所示路線繼續步行',
-                'zh-CN': '沿地图所示路线继续步行',
-                'en': 'Continue along the route shown on the map'
+                'zh-HK': '到達入境事務處總部(行政大樓)入口',
+                'zh-CN': '到达入境事务处总部(行政大楼)入口',
+                'en': 'Arrived at the entrance of Immigration Headquarters (Administration Tower)'
               }
             },
             {
-              coords: [22.30512, 114.25465],
+              coords: [22.305490, 114.256045],
               text: {
-                'zh-HK': '沿所示路線前往入境事務處總部',
-                'zh-CN': '沿所示路线前往入境事务处总部',
-                'en': 'Follow the marked route towards Immigration Headquarters'
+                'zh-HK': '乘搭升降機前往入境處總部(執法大樓)入口',
+                'zh-CN': '乘搭升降机前往入境处总部(执法大楼)入口',
+                'en': 'Take the lift to the entrance of the Immigration Department Headquarters (Enforcement Tower)'
               }
             },
             {
-              coords: [22.30611, 114.25782],
+              coords: [22.305490, 114.256045],
               text: {
-                'zh-HK': '沿所示路線繼續前往目的地',
-                'zh-CN': '沿所示路线继续前往目的地',
-                'en': 'Continue towards the destination along the marked route'
+                'zh-HK': '乘搭升降機前往入境處總部(執法大樓)入口',
+                'zh-CN': '乘搭升降机前往入境处总部(执法大楼)入口',
+                'en': 'Take the lift to the entrance of the Immigration Department Headquarters (Enforcement Tower)'
               }
             },
             {
-              coords: [22.30581, 114.25746],
+              coords: [22.305240, 114.255189],
               text: {
-                'zh-HK': '到達此步行路線終點，請依現場指示前往入口',
-                'zh-CN': '到达此步行路线终点，请依现场指示前往入口',
-                'en': 'Reach the end of this walking route; follow on-site signs to the entrance'
+                'zh-HK': '乘搭升降機前往行人天橋',
+                'zh-CN': '乘搭升降机前往行人天桥',
+                'en': 'Take the lift to the pedestrian footbridge.'
               }
             }
           ]
@@ -482,14 +489,14 @@
         {
           id: 'bus-poyap',
           name: {
-            'zh-HK': '寶邑路站 (將軍澳中心外) - 途經路線：九巴:96, 290E, 290X; 城巴:795X, 796S, 796P, A28, E22A, E22S, E28; 專線小巴:108A',
-            'zh-CN': '宝邑路站 (将军澳中心外) - 途经路线：九巴:96, 290E, 290X; 城巴:795X, 796S, 796P, A28, E22A, E22S, E28; 专线小巴:108A',
-            'en': 'Po Yap Road (Outside Park Central) - Routes: KMB:96, 290E, 290X; Citybus:795X, 796S, 796P, A28, E22A, E22S, E28; Minibus: 108A'
+            'zh-HK': '寶邑路站 (將軍澳中心外) - 途經路線：九巴:96, 290E, 290X; 城巴:795X, 796P, A28, E22A,  E28; 專線小巴:114B',
+            'zh-CN': '宝邑路站 (将军澳中心外) - 途经路线：九巴:96, 290E, 290X; 城巴:795X, 796P, A28, E22A,  E28; 专线小巴:114B',
+            'en': 'Po Yap Road (Outside Park Central) - Routes: KMB:96, 290E, 290X; Citybus:795X, 796P, A28, E22A,  E28; Minibus: 114B'
           },
           desc: {
-            'zh-HK': '途經路線：九巴:96, 290E, 290X; 城巴:795X, 796S, 796P, A28, E22A, E22S, E28; 專線小巴:108A',
-            'zh-CN': '途经路线：九巴:96, 290E, 290X; 城巴:795X, 796S, 796P, A28, E22A, E22S, E28; 专线小巴:108A',
-            'en': 'Routes: KMB:96, 290E, 290X; Citybus:795X, 796S, 796P, A28, E22A, E22S, E28; Minibus: 108A'
+            'zh-HK': '途經路線：九巴:96, 290E, 290X; 城巴:795X, 796P, A28, E22A,  E28; 專線小巴:114B',
+            'zh-CN': '途经路线：九巴:96, 290E, 290X; 城巴:795X, 796P, A28, E22A,  E28; 专线小巴:114B',
+            'en': 'Routes: KMB:96, 290E, 290X; Citybus:795X, 796P, A28, E22A,  E28; Minibus: 114B'
           },
           path: [
             [22.30629, 114.25718],
@@ -513,34 +520,18 @@
         {
           id: 'bus-tiukengleng',
           name: {
-            'zh-HK': '調景嶺站巴士站 - 九巴:; 城巴:694, 694S, 793, 796R, 796X, 798; 專線小巴:',
-            'zh-CN': '调景岭站公交站 - 九巴:; 城巴:694, 694S, 793, 796R, 796X, 798; 专线小巴:108A',
-            'en': 'Tiu Keng Leng Station Bus Stop - Routes: KMB:; Citybus:694, 694S, 793, 796R, 796X, 798; Minibus:'
+            'zh-HK': '調景嶺站公共運輸交匯處 - 城巴:694, 793, 796X, 798',
+            'zh-CN': '调景岭站公共运输交汇处 - 城巴:694, 793, 796X, 798',
+            'en': 'Tiu Keng Leng Station Public Transport Interchange - Routes: Citybus:694, 793, 796X, 798'
           },
           desc: {
-            'zh-HK': '位置：寶邑路近調景嶺站',
-            'zh-CN': '位置：宝邑路近调景岭站',
-            'en': 'Location: Po Yap Rd near TKL Station'
+            'zh-HK': '由公共運輸交匯處步行前往入境事務處總部',
+            'zh-CN': '由公共运输交汇处步行前往入境事务处总部',
+            en: 'Walk from the interchange to Immigration Headquarters'
           },
           path: [
             [22.30498, 114.25260],
-            [22.30490, 114.25268],
-            [22.30473, 114.25287],
-            [22.30468, 114.25292],
-            [22.30462, 114.25298],
-            [22.30472, 114.25310],
-            [22.30466, 114.25314],
-            [22.30468, 114.25318],
-            [22.30473, 114.25327],
-            [22.30477, 114.25333],
-            [22.30477, 114.25336],
-            [22.30479, 114.25342],
-            [22.30481, 114.25344],
-            [22.30478, 114.25346],
-            [22.30474, 114.25350],
-            [22.30466, 114.25357],
-            [22.30459, 114.25363],
-            [22.30458, 114.25365],
+            [22.30430, 114.25332],
             [22.30466, 114.25377],
             [22.30471, 114.25391],
             [22.30475, 114.25398],
@@ -550,42 +541,68 @@
             [22.30497, 114.25443],
             [22.30495, 114.25443],
             [22.30499, 114.25453],
-            [22.30502, 114.25460],
-            [22.30505, 114.25460],
-            [22.30507, 114.25460],
+            [22.30497, 114.25443],
+            [22.30495, 114.25443],
+            [22.30499, 114.25453],
+            [22.30502, 114.2546],
+            [22.30505, 114.2546],
+            [22.30507, 114.2546],
             [22.30509, 114.25461],
             [22.30512, 114.25465],
             [22.30526, 114.25517],
-            [22.30527, 114.25519],
-            [22.30528, 114.25523],
-            [22.30528, 114.25526],
-            [22.30528, 114.25528],
-            [22.30525, 114.25524],
-            [22.30524, 114.25518],
-            [22.30526, 114.25522],
-            [22.30539, 114.25549],
-            [22.30537, 114.25552],
-            [22.30535, 114.25556],
+            [22.30535, 114.25556], // Lift
             [22.30535, 114.25562],
             [22.30541, 114.25579],
             [22.30545, 114.25592],
             [22.30545, 114.25594],
-            [22.30548, 114.25597],
-            [22.30550, 114.25604],
-            [22.30547, 114.25598],
-            [22.30544, 114.25599],
+            [22.30548, 114.25597], // Lift
             [22.30549, 114.25613],
-            [22.30575, 114.25682],
-            [22.30578, 114.25692],
-            [22.30589, 114.25722],
-            [22.30597, 114.25745],
-            [22.30604, 114.25764],
-            [22.30611, 114.25782],
-            [22.30602, 114.25782],
-            [22.30595, 114.25765],
-            [22.30587, 114.25743],
-            [22.30580, 114.25746],
-            IMMD_HQ
+            [22.30545, 114.25615],
+            [22.30549, 114.25624],
+            [22.30545, 114.25626],
+             IMMD_HQ
+          ],
+          steps: [
+            {
+              coords: [22.30498, 114.25260],
+              text: {
+                'zh-HK': '調景嶺站公共運輸交匯處出發',
+                'zh-CN': '调景岭站公共运输交汇处出发',
+                'en': 'Start from Tiu Keng Leng Station Public Transport Interchange'
+              }
+            },
+            {
+              coords: [22.30580, 114.25746],
+              text: {
+                'zh-HK': '到達入境事務處總部(行政大樓)入口',
+                'zh-CN': '到达入境事务处总部(行政大楼)入口',
+                'en': 'Arrived at the entrance of Immigration Headquarters (Administration Tower)'
+              }
+            },
+            {
+              coords: [22.305490, 114.256045],
+              text: {
+                'zh-HK': '乘搭升降機前往入境處總部(執法大樓)入口',
+                'zh-CN': '乘搭升降机前往入境处总部(执法大楼)入口',
+                'en': 'Take the lift to the entrance of the Immigration Department Headquarters (Enforcement Tower)'
+              }
+            },
+            {
+              coords: [22.305490, 114.256045],
+              text: {
+                'zh-HK': '乘搭升降機前往入境處總部(執法大樓)入口',
+                'zh-CN': '乘搭升降机前往入境处总部(执法大楼)入口',
+                'en': 'Take the lift to the entrance of the Immigration Department Headquarters (Enforcement Tower)'
+              }
+            },
+            {
+              coords: [22.305240, 114.255189],
+              text: {
+                'zh-HK': '乘搭升降機前往行人天橋',
+                'zh-CN': '乘搭升降机前往行人天桥',
+                'en': 'Take the lift to the pedestrian footbridge.'
+              }
+            }
           ]
         }
       ],
@@ -611,32 +628,46 @@
             [22.303867, 114.256707]
           ],
           path: [
-            [22.3042858, 114.2567717],
-            [22.3048613, 114.2567686],
-            [22.3050409, 114.2568809],
-            [22.3051308, 114.2568809],
-            [22.3051196, 114.2569992],
-            [22.3051280, 114.2571904],
-            [22.3053301, 114.2576637],
-            [22.3057793, 114.2574604],
+            [22.304416, 114.256807],
+            [22.30469, 114.25692],
+            [22.30471, 114.25689],
+            [22.30474, 114.25686],
+            [22.30478, 114.25685],
+            [22.30481, 114.25684],
+            [22.30485, 114.25685],
+            [22.30489, 114.25686],
+            [22.30492, 114.25689],
+            [22.30494, 114.25692],
+            [22.30495, 114.25696],
+            [22.30495, 114.257],
+            [22.30495, 114.25703],
+            [22.30494, 114.25707],
+            [22.30492, 114.25709],
+            [22.30491, 114.25712],
+            [22.3049, 114.25715],
+            [22.3049, 114.25718],
+            [22.3049, 114.2572],
+            [22.3049, 114.25745],
+            [22.3049, 114.25777],
+            [22.3049, 114.25777],
             IMMD_HQ
           ],
     
           steps: [
             {
-              coords: [22.304282, 114.2567885],
+              coords: [22.304654, 114.256839],
               text: {
-                'zh-HK': '乘搭升降機或扶手電梯前往1/F',
-                'zh-CN': '乘搭升降机或扶手电梯前往1/F',
-                'en': 'Take lift/escalator to 1/F'
+                'zh-HK': '沿至善街前往入境事務處總部（行政大樓）',
+                'zh-CN': '沿至善街前往入境事务处总部（行政大楼）',
+                'en': 'Proceed along Chi Shin Street to the Immigration Headquarters (Administration Tower)F'
               }
             },
           {
-              coords: [22.304838, 114.256774],
+              coords: [22.304897, 114.257786],
               text: {
-                'zh-HK': '經唐賢街郵局前往入境事務處總部（行政大樓）',
-                'zh-CN': '经唐贤街邮局前往入境事务处总部（行政大楼）',
-                'en': 'Walk past Tong Yin St Post Office to Admin Tower'
+                'zh-HK': '到達入境事務處總部入口',
+                'zh-CN': '到达入境事务处总部入口',
+                'en': 'Arrived at the entrance to the Immigration Headquarters.'
               }
             }
           ]
@@ -677,21 +708,39 @@
             [22.30503, 114.25546],
             [22.30515, 114.25544],
             [22.30524, 114.25538],
-            [22.30528, 114.25528],
-            [22.30539, 114.25549],
+            [22.30535, 114.25556], // Lift
+            [22.30535, 114.25562],
             [22.30541, 114.25579],
             [22.30545, 114.25592],
-            [22.30550, 114.25604],
+            [22.30545, 114.25594],
+            [22.30548, 114.25597], // Lift
             [22.30549, 114.25613],
-            [22.30575, 114.25682],
-            [22.30589, 114.25722],
-            [22.30604, 114.25764],
-            [22.30602, 114.25782],
-            [22.30595, 114.25765],
-            [22.30581, 114.25746],
+            [22.30545, 114.25615],
+            [22.30549, 114.25624],
+            [22.30545, 114.25626],
             IMMD_HQ
+          ],
+    
+          steps: [
+            {
+              coords: [22.305240, 114.255189],
+              text: {
+                'zh-HK': '乘搭升降機前往行人天橋',
+                'zh-CN': '乘搭升降机前往行人天桥',
+                'en': 'Take the lift to the pedestrian footbridge.'
+              }
+            },
+          {
+              coords: [22.305493, 114.256042],
+              text: {
+                'zh-HK': '乘搭升降機前往地面',
+                'zh-CN': '乘搭升降机前往行人地面',
+                'en': 'Take the lift to the G/F.'
+              }
+            }
           ]
         },
+        
         {
           id: 'park-popcorn-1',
           name: {
@@ -715,6 +764,7 @@
             [22.3081287, 114.2583976]
           ],
           path: [
+            [22.307446, 114.258639],
             [22.30706, 114.25873],
             [22.30693, 114.25879],
             [22.30689, 114.25880],
@@ -752,6 +802,7 @@
             [22.3076749, 114.2580767]
           ],
           path: [
+            [22.307461, 114.258169],
             [22.307068, 114.258344],
             [22.306657, 114.258416],
             [22.306379, 114.258505],
@@ -786,15 +837,12 @@
           path: [
             [22.30362, 114.25813],
             [22.3036637, 114.25836],
-            [22.3038966, 114.2586053],
-            [22.3046717, 114.2585894],
+            [22.3038966, 114.2586053], 
             [22.30463, 114.25864],
             [22.30471, 114.25856],
             [22.30494, 114.25856],
             [22.30492, 114.25826],
             [22.30490, 114.25778],
-            [22.305076, 114.257778],
-            [22.305071, 114.257673],
             [22.30530, 114.25769],
             [22.30546, 114.25762],
             IMMD_HQ
@@ -868,7 +916,7 @@
     let activeLabelLayer = labelLayers[currentLang].addTo(map);
 
     const hqMarker = L.marker(IMMD_HQ).addTo(map)
-      .bindPopup(uiStrings[currentLang].hqPopup).openPopup();
+      .bindPopup(uiStrings[currentLang].hqPopup);
 
     // Highlight Immigration HQ footprint with a yellow polygon
     const immdHqPolygonCoords = [
@@ -1026,7 +1074,11 @@
       immdHqPolygon.setPopupContent(t.hqPopup);
       updateLabelLayer(lang);
 
+      const wasCollapsed = document.querySelector('.bottom-panel').classList.contains('route-collapsed');
       renderOptions(currentCategory, selectedIndex);
+      const active = transportData[currentCategory][selectedIndex];
+      if (active) drawRoute(active);
+      setRoutePanelCollapsed(wasCollapsed);
       updateRoutePanelButton();
       positionMapCredits();
     }
@@ -1043,42 +1095,16 @@
       if (category !== 'mtr') clearMtrPolygons();
       setRoutePanelCollapsed(false);
       renderOptions(category, selectedIndex);
-      //map.stop();
-      //map.closePopup();
-      //map.setView(originalMapCenter, originalMapZoom, { animate: false });
       map.stop();
       map.closePopup();
-      
-      let targetCenter = originalMapCenter;
-      
-      if (category === 'parking') {
-        const governmentCarPark = transportData.parking.find(
-          park => park.id === 'park-gov-offices'
-        );
-      
-        if (governmentCarPark) {
-          if (
-            governmentCarPark.polygon &&
-            governmentCarPark.polygon.length
-          ) {
-            // Centre on the parking polygon's bounding box.
-            targetCenter = L.polygon(governmentCarPark.polygon)
-              .getBounds()
-              .getCenter();
-          } else if (
-            governmentCarPark.path &&
-            governmentCarPark.path.length
-          ) {
-            // Fallback if this parking area has no polygon.
-            targetCenter = governmentCarPark.path[0];
-          }
-        }
-      }
-      
-      map.setView(targetCenter, originalMapZoom, {
-        animate: false
-      });
-          }
+      const park = category === 'parking'
+        ? transportData.parking.find(item => item.id === 'park-gov-offices')
+        : null;
+      const center = park?.polygon?.length
+        ? L.polygon(park.polygon).getBounds().getCenter()
+        : park?.path?.[0] ?? originalMapCenter;
+      map.setView(center, originalMapZoom, { animate: false });
+    }
 
     function renderOptions(category, activeIndex) {
       const container = document.getElementById('options-container');
@@ -1089,13 +1115,15 @@
       items.forEach((item, index) => {
         const stats = calculatePathStats(item.path);
 
-        const card = document.createElement('div');
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.setAttribute('aria-pressed', String(index === activeIndex));
         card.className = 'route-card' + (index === activeIndex ? ' selected' : '');
 
         card.innerHTML = `
           <div>
             <div class="route-title">${item.name[currentLang]}</div>
-            <div class="route-sub">${item.desc[currentLang]}</div>
+            <div class="route-sub">${item.desc?.[currentLang] ?? item.desc?.en ?? ''}</div>
           </div>
           <div class="route-badge">
             ${uiStrings[currentLang].routeEstimate(stats.mins, stats.meters)}
@@ -1105,9 +1133,6 @@
         card.onclick = () => selectRoute(item, card, index);
         container.appendChild(card);
 
-        if (index === activeIndex) {
-          selectRoute(item, card, index);
-        }
       });
 
       const selectedItem = activeIndex >= 0 && items[activeIndex] ? items[activeIndex] : null;
@@ -1154,9 +1179,14 @@
           
           .bindTooltip(park.name[currentLang], {
             permanent: true,
-            direction: 'bottom',
-            className: 'route-step-tooltip'
+            direction: park.labelSide === 'left' ? 'left' : 'right',
+            offset: park.labelSide === 'left' ? [-8, 0] : [8, 0],
+            className: 'parking-name-tooltip',
+            opacity: 1
           });
+        const bounds = poly.getBounds();
+        poly.openTooltip(park.labelCoords || [bounds.getCenter().lat,
+          park.labelSide === 'left' ? bounds.getWest() : bounds.getEast()]);
 
         poly.on('click', () => {
           const cards = document.querySelectorAll('#options-container .route-card');
@@ -1173,13 +1203,23 @@
 
       document.querySelectorAll('#options-container .route-card').forEach((card, idx) => {
         card.classList.toggle('selected', idx === index);
+        card.setAttribute('aria-pressed', String(idx === index));
       });
       if (cardElement) {
         cardElement.classList.add('selected');
       }
 
-      clearActiveRoute();
+      drawRoute(item);
+      if (currentCategory === 'mtr') renderMtrPolygons(item.id);
+      if (currentCategory === 'parking') renderParkingPolygons(item.id);
+      if (currentCategory === 'bus') renderBusStops();
+      map.closePopup();
+      setRoutePanelCollapsed(true);
+      requestAnimationFrame(fitSelectedRoute);
+    }
 
+    function drawRoute(item) {
+      clearActiveRoute();
       currentLine = L.polyline(item.path, {
         color: '#ff0000',
         weight: 12,
@@ -1208,17 +1248,6 @@
         });
       }
 
-      if (currentCategory === 'mtr') {
-        clearParkingPolygons();
-        renderMtrPolygons(item.id);
-      } else if (currentCategory === 'parking') {
-        clearMtrPolygons();
-        renderParkingPolygons(item.id);
-      } else {
-        clearMtrPolygons();
-        clearParkingPolygons();
-      }
-
       const stats = calculatePathStats(item.path);
       const popupText =
         `<b>${uiStrings[currentLang].startPrefix}</b>` +
@@ -1226,26 +1255,12 @@
         `<span style="color:#0066cc;font-weight:700;">` +
         `${uiStrings[currentLang].routeEstimate(stats.mins, stats.meters)}` +
         `</span>`;
-      if (currentCategory === 'bus') {
-        // Refresh the circles so the selected stop is highlighted.
-        renderBusStops();
-      } else {
+      if (currentCategory !== 'bus') {
         startMarker = L.circleMarker(item.path[0], {
-          radius: 8,
-          fillColor: '#ff5722',
-          color: '#ffffff',
-          weight: 2,
-          fillOpacity: 1
-        })
-        .addTo(map)
-        .bindPopup(popupText)
-        .openPopup();
+          radius: 8, fillColor: '#ff5722', color: '#fff', weight: 2, fillOpacity: 1
+        }).addTo(map).bindPopup(popupText);
       }
-      map.closePopup();
-      setRoutePanelCollapsed(true);
-      requestAnimationFrame(fitSelectedRoute);
     }
-
 
     function updateRoutePanelButton() {
       const collapsed = document.querySelector('.bottom-panel').classList.contains('route-collapsed');
@@ -1278,16 +1293,23 @@
 
     function fitSelectedRoute() {
       if (!currentLine) return;
-      const header = document.querySelector('.header');
-      const panel = document.querySelector('.bottom-panel');
+      positionMapCredits();
       map.stop();
       map.invalidateSize({ pan: false });
+      const frame = map.getContainer().getBoundingClientRect();
+      const header = document.querySelector('.header').getBoundingClientRect();
+      const bottom = ['.bottom-panel', '.map-attribution']
+        .map(selector => document.querySelector(selector))
+        .filter(node => node?.getClientRects().length)
+        .reduce((top, node) => Math.min(top, node.getBoundingClientRect().top), frame.bottom);
+      const topPadding = Math.max(16, header.bottom - frame.top + 16);
+      const bottomPadding = frame.bottom - bottom + 16;
+      if (frame.height <= topPadding + bottomPadding + 40) return;
       map.fitBounds(currentLine.getBounds(), {
-        paddingTopLeft: [30, header.offsetTop + header.offsetHeight + 25],
-        paddingBottomRight: [30, panel.offsetHeight + 65],
+        paddingTopLeft: [16, topPadding],
+        paddingBottomRight: [16, bottomPadding],
         animate: false
       });
-      positionMapCredits();
     }
 
     function toggleRoutePanel() {
