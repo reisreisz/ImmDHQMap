@@ -1008,18 +1008,44 @@
       'zh-CN': '车辆/出租车下客点',
       en: 'Vehicle / Taxi Drop-off Point'
     };
-    const dropoffLayer = L.layerGroup().addTo(map);
+    const dropoffPath = [
+      [22.30482, 114.25873],
+      [22.30481, 114.25856],
+      [22.30481, 114.25826],
+      [22.30481, 114.25778],
+      [22.30481, 114.25719],
+      [22.30473, 114.25702],
+      [22.30473, 114.25699],
+      [22.30473, 114.25696],
+      [22.30474, 114.25694],
+      [22.30476, 114.25692],
+      [22.30479, 114.2569],
+      [22.30481, 114.2569],
+      [22.30484, 114.2569],
+      [22.30486, 114.25691],
+      [22.30488, 114.25693],
+      [22.30489, 114.25695],
+      [22.3049, 114.25697],
+      [22.3049, 114.257],
+      [22.3049, 114.257],
+      [22.30495, 114.257],
+      [22.30501, 114.257],
+      [22.30501, 114.257],
+      [22.30501, 114.25734],
+      [22.30501, 114.25744],
+      [22.30501, 114.25744]
+    ];
+    const dropoffRoute = L.polyline(dropoffPath, {
+      color: '#1565c0', weight: 5, opacity: 0.85, interactive: false
+    });
     const dropoffMarker = L.circleMarker(dropoffCoords, {
-      radius: 6,
-      color: '#fff',
-      weight: 2,
-      fillColor: '#1565c0',
-      fillOpacity: 1
+      radius: 6, color: '#fff', weight: 2, fillColor: '#1565c0', fillOpacity: 1
     }).bindTooltip(dropoffNames[currentLang], {
-      permanent: true,
-      direction: 'right',
-      offset: [9, 0]
+      permanent: true, direction: 'right', offset: [9, 0]
     }).bindPopup(dropoffNames[currentLang]);
+    const dropoffLayer = L.layerGroup();
+    dropoffLayer.addLayer(dropoffRoute);
+    dropoffLayer.addLayer(dropoffMarker);
 
     const busStopLayer = L.layerGroup().addTo(map);
 
@@ -1175,10 +1201,16 @@
       renderOptions(category, selectedIndex);
       map.stop();
       map.closePopup();
+      if (category === 'dropoff') {
+        map.fitBounds(dropoffRoute.getBounds().extend(dropoffCoords), {
+          padding: [36, 36], maxZoom: 18, animate: false
+        });
+        return;
+      }
       const park = category === 'parking'
         ? transportData.parking.find(item => item.id === 'park-gov-offices')
         : null;
-      const center = category === 'dropoff' ? dropoffCoords : park?.polygon?.length
+      const center = park?.polygon?.length
         ? L.polygon(park.polygon).getBounds().getCenter()
         : park?.path?.[0] ?? originalMapCenter;
       map.setView(center, originalMapZoom, { animate: false });
@@ -1191,18 +1223,15 @@
       if (category === 'dropoff') {
         dropoffMarker.setTooltipContent(dropoffNames[currentLang]);
         dropoffMarker.setPopupContent(dropoffNames[currentLang]);
-        dropoffLayer.addLayer(dropoffMarker);
+        dropoffLayer.addTo(map);
         const card = document.createElement('button');
         card.type = 'button';
         card.className = 'route-card';
         card.textContent = dropoffNames[currentLang];
-        card.onclick = () => {
-          map.setView(dropoffCoords, map.getZoom());
-          dropoffMarker.openPopup();
-        };
+        card.onclick = () => dropoffMarker.openPopup();
         container.appendChild(card);
       } else {
-        dropoffLayer.clearLayers();
+        dropoffLayer.remove();
       }
 
       const items = transportData[category];
