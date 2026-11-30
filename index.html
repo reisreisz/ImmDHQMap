@@ -1049,7 +1049,7 @@
     }).bindTooltip(dropoffStartNames[currentLang], {
       permanent: true,
       direction: 'bottom',
-      offset: [0, -9]
+      offset: [0, 9]
     }).bindPopup(dropoffStartNames[currentLang]);
 
     const dropoffRoute = L.polyline(dropoffPath, {
@@ -1220,6 +1220,8 @@
       map.stop();
       map.closePopup();
       if (category === 'dropoff') {
+        setRoutePanelCollapsed(true);
+        positionMapCredits();
         map.fitBounds(dropoffRoute.getBounds().extend(dropoffCoords), {
           padding: [36, 36], maxZoom: 18, animate: false
         });
