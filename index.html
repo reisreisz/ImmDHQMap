@@ -49,7 +49,7 @@
     }
 
     /* Category Filter Tabs */
-    .tabs { display: flex; gap: 8px; margin-bottom: 12px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
     .tab-btn {
       flex: 1; padding: 10px 6px; border: 1.5px solid #e0e4ec; border-radius: 10px;
       background: #f8f9fb; color: #333; font-size: 13px; font-weight: 600;
@@ -145,6 +145,7 @@
       <button id="tab-mtr" class="tab-btn active" onclick="filterCategory('mtr', this)">🚇 港鐵</button>
       <button id="tab-bus" class="tab-btn" onclick="filterCategory('bus', this)">🚌 巴士/小巴</button>
       <button id="tab-parking" class="tab-btn" onclick="filterCategory('parking', this)">🅿️ 停車場</button>
+      <button id="tab-dropoff" class="tab-btn" type="button" onclick="filterCategory('dropoff', this)">🚕 車輛/的士落客點</button>
     </div>
     <div id="options-container" class="options-list"></div>
   </div>
@@ -606,6 +607,7 @@
           ]
         }
       ],
+      dropoff: [],
       parking: [
         {
           id: 'park-gov-offices',
@@ -1000,6 +1002,25 @@
     let parkingPolygons = [];
     let mtrPolygons = [];
 
+    const dropoffCoords = [22.305016, 114.257445];
+    const dropoffNames = {
+      'zh-HK': '車輛/的士落客點',
+      'zh-CN': '车辆/出租车下客点',
+      en: 'Vehicle / Taxi Drop-off Point'
+    };
+    const dropoffLayer = L.layerGroup().addTo(map);
+    const dropoffMarker = L.circleMarker(dropoffCoords, {
+      radius: 6,
+      color: '#fff',
+      weight: 2,
+      fillColor: '#1565c0',
+      fillOpacity: 1
+    }).bindTooltip(dropoffNames[currentLang], {
+      permanent: true,
+      direction: 'right',
+      offset: [9, 0]
+    }).bindPopup(dropoffNames[currentLang]);
+
     const busStopLayer = L.layerGroup().addTo(map);
 
     function renderBusStops() {
@@ -1126,6 +1147,7 @@
       document.getElementById('tab-bus').textContent = t.tabBus;
       document.getElementById('tab-parking').textContent = t.tabParking;
 
+      document.getElementById('tab-dropoff').textContent = '🚕 ' + dropoffNames[lang];
       hqMarker.setPopupContent(t.hqPopup);
       immdHqPolygon.setPopupContent(t.hqPopup);
       updateLabelLayer(lang);
@@ -1156,7 +1178,7 @@
       const park = category === 'parking'
         ? transportData.parking.find(item => item.id === 'park-gov-offices')
         : null;
-      const center = park?.polygon?.length
+      const center = category === 'dropoff' ? dropoffCoords : park?.polygon?.length
         ? L.polygon(park.polygon).getBounds().getCenter()
         : park?.path?.[0] ?? originalMapCenter;
       map.setView(center, originalMapZoom, { animate: false });
@@ -1165,6 +1187,23 @@
     function renderOptions(category, activeIndex) {
       const container = document.getElementById('options-container');
       container.innerHTML = '';
+
+      if (category === 'dropoff') {
+        dropoffMarker.setTooltipContent(dropoffNames[currentLang]);
+        dropoffMarker.setPopupContent(dropoffNames[currentLang]);
+        dropoffLayer.addLayer(dropoffMarker);
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'route-card';
+        card.textContent = dropoffNames[currentLang];
+        card.onclick = () => {
+          map.setView(dropoffCoords, map.getZoom());
+          dropoffMarker.openPopup();
+        };
+        container.appendChild(card);
+      } else {
+        dropoffLayer.clearLayers();
+      }
 
       const items = transportData[category];
 
