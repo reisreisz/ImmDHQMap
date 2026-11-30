@@ -74,9 +74,17 @@
 
     /* Lands Department Map Attribution Footer */
     .map-attribution {
-      position: absolute; bottom: 220px; right: 12px; z-index: 999;
-      background: rgba(255, 255, 255, 0.85); padding: 4px 8px; border-radius: 4px;
-      font-size: 10px; color: #444; backdrop-filter: blur(4px); pointer-events: auto;
+      position: absolute;
+      bottom: calc(100% + 8px);
+      right: 12px;
+      z-index: 999;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-size: 10px;
+      color: #444;
+      backdrop-filter: blur(4px);
+      pointer-events: auto;
     }
     .map-attribution a { color: #0066cc; text-decoration: none; }
     .route-step-tooltip {
@@ -130,6 +138,8 @@
   <div id="map"></div>
 
   <!-- Lands Department Attribution Overlay -->
+
+
   <div class="map-attribution">
     地圖資料 © 香港特別行政區政府
     <a href="https://www.landsd.gov.hk" target="_blank" rel="noopener">地政總署</a><br>
@@ -138,7 +148,6 @@
       條款及細則 / Terms and Conditions
     </a>
   </div>
-
   <div class="bottom-panel">
     <button id="panel-toggle" class="panel-toggle" type="button" onclick="toggleRoutePanel()" aria-expanded="true"></button>
     <div class="tabs">
@@ -1202,6 +1211,7 @@
       map.stop();
       map.closePopup();
       if (category === 'dropoff') {
+        setRoutePanelCollapsed(true);
         map.fitBounds(dropoffRoute.getBounds().extend(dropoffCoords), {
           padding: [36, 36], maxZoom: 18, animate: false
         });
