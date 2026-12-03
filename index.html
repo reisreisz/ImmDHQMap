@@ -28,6 +28,53 @@
     .header p { font-size: 12px; color: #555; margin-top: 3px; line-height: 1.3; }
 
     /* Trilingual Pill Switcher */
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .enquiry-button {
+      border: 0;
+      border-radius: 8px;
+      padding: 6px 12px;
+      background: #1565c0;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+    .help-dialog {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0,0,0,0.55);
+      padding: 20px;
+    }
+    .help-dialog.open { display: flex; }
+    .help-dialog-card {
+      width: min(420px, 100%);
+      background: #fff;
+      border-radius: 14px;
+      padding: 22px;
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.25);
+    }
+    .help-dialog-card h2 { margin: 0 0 12px; font-size: 20px; color: #1a2b4c; }
+    .help-dialog-card p { margin: 0 0 18px; font-size: 16px; line-height: 1.5; color: #333; }
+    .help-close {
+      border: 0;
+      border-radius: 8px;
+      padding: 10px 18px;
+      background: #1565c0;
+      color: #fff;
+      font-size: 15px;
+      cursor: pointer;
+    }
     .lang-switcher {
       display: flex; background: #eef1f6; border-radius: 8px; padding: 2px;
       flex-shrink: 0; border: 1px solid #dce2ec;
@@ -120,10 +167,21 @@
       <h1 id="ui-title">入境事務處總部(行政大樓)</h1>
       <p id="ui-subtitle">將軍澳寶邑路61號 • 請在下方選擇交通工具</p>
     </div>
-    <div class="lang-switcher" role="group" aria-label="Language Switcher">
-      <button class="lang-btn active" onclick="setLanguage('zh-HK', this)">繁</button>
-      <button class="lang-btn" onclick="setLanguage('zh-CN', this)">简</button>
-      <button class="lang-btn" onclick="setLanguage('en', this)">EN</button>
+    <div class="header-actions">
+      <div class="lang-switcher" role="group" aria-label="Language Switcher">
+        <button class="lang-btn active" onclick="setLanguage('zh-HK', this)">繁</button>
+        <button class="lang-btn" onclick="setLanguage('zh-CN', this)">简</button>
+        <button class="lang-btn" onclick="setLanguage('en', this)">EN</button>
+      </div>
+      <button id="enquiry-button" class="enquiry-button" type="button" aria-haspopup="dialog" aria-controls="help-dialog" onclick="openHelpDialog()">查詢</button>
+    </div>
+  </div>
+
+  <div id="help-dialog" class="help-dialog" role="dialog" aria-modal="true" aria-labelledby="help-dialog-title">
+    <div class="help-dialog-card">
+      <h2 id="help-dialog-title"></h2>
+      <p id="help-dialog-message"></p>
+      <button class="help-close" type="button" onclick="closeHelpDialog()">關閉</button>
     </div>
   </div>
 
@@ -164,34 +222,46 @@
     // 3. Trilingual UI Dictionary
     const uiStrings = {
       'zh-HK': {
-        title: '入境事務處總部(行政大樓)',
+        title: '入境事務處總部<br>(行政大樓)',
         subtitle: '將軍澳寶邑路61號 • 請在下方選擇交通工具',
         tabMtr: '🚇 港鐵',
         tabBus: '🚌 巴士/小巴',
         tabParking: '🅿️ 停車場',
         hqPopup: '<b>入境事務處總部 (行政大樓)</b><br>將軍澳寶邑路61號',
         startPrefix: '起點：',
-        routeEstimate: (mins, meters) => `約 ${mins} 分鐘 (${meters}米)`
+        routeEstimate: (mins, meters) => `約 ${mins} 分鐘 (${meters}米)`,
+        enquiryButton: '查詢',
+        helpTitle: '需要協助？',
+        helpMessage: '如有查詢，請致電3417 0068 / 9863 9142<br>與入境事務主任 - 何先生聯絡。',
+        helpClose: '關閉'
       },
       'zh-CN': {
-        title: '入境事务处总部(行政大楼)',
+        title: '入境事务处总部<br>(行政大楼)',
         subtitle: '将军澳宝邑路61号 • 请在下方选择交通工具',
         tabMtr: '🚇 港铁',
         tabBus: '🚌 公交',
         tabParking: '🅿️ 停车场',
         hqPopup: '<b>入境事务处总部(行政大楼)</b><br>将军澳宝邑路61号',
         startPrefix: '起点：',
-        routeEstimate: (mins, meters) => `约 ${mins} 分钟 (${meters}米)`
+        routeEstimate: (mins, meters) => `约 ${mins} 分钟 (${meters}米)`,
+        enquiryButton: '查询',
+        helpTitle: '需要帮助？',
+        helpMessage: '如有查询，请致电3417 0068 / 9863 9142<br>与入境事务主任 - 何先生联系。',
+        helpClose: '关闭'
       },
       'en': {
-        title: 'Immigration Headquarters(Administration Tower)',
+        title: 'Immigration Headquarters<br>(Administration Tower)',
         subtitle: '61 Po Yap Road, Tseung Kwan O • Select transport below',
         tabMtr: '🚇 MTR',
         tabBus: '🚌 Bus / Minibus',
         tabParking: '🅿️ Parking',
         hqPopup: '<b>Immigration Headquarters (Administration Tower)</b><br>61 Po Yap Road',
         startPrefix: 'Start: ',
-        routeEstimate: (mins, meters) => `~${mins} min (${meters}m)`
+        routeEstimate: (mins, meters) => `~${mins} min (${meters}m)`,
+        enquiryButton: 'Enquiry',
+        helpTitle: 'Need assistance?',
+        helpMessage: 'For enquiries, please contact Immigration Officer Mr. Ho on 3417 0068 / 9863 9142.',
+        helpClose: 'Close'
       }
     };
 
@@ -1049,7 +1119,7 @@
     }).bindTooltip(dropoffStartNames[currentLang], {
       permanent: true,
       direction: 'bottom',
-      offset: [0, 9]
+      offset: [0, -9]
     }).bindPopup(dropoffStartNames[currentLang]);
 
     const dropoffRoute = L.polyline(dropoffPath, {
@@ -1185,13 +1255,18 @@
 
       const t = uiStrings[lang];
 
-      document.getElementById('ui-title').textContent = t.title;
+      document.getElementById('ui-title').innerHTML = t.title;
       document.getElementById('ui-subtitle').textContent = t.subtitle;
       document.getElementById('tab-mtr').textContent = t.tabMtr;
       document.getElementById('tab-bus').textContent = t.tabBus;
       document.getElementById('tab-parking').textContent = t.tabParking;
 
       document.getElementById('tab-dropoff').textContent = '🚕 ' + dropoffNames[lang];
+      document.getElementById('enquiry-button').textContent = t.enquiryButton;
+      document.getElementById('help-dialog-title').textContent = t.helpTitle;
+      document.getElementById('help-dialog-message').innerHTML = t.helpMessage;
+      document.querySelector('.help-close').textContent = t.helpClose;
+
       hqMarker.setPopupContent(t.hqPopup);
       immdHqPolygon.setPopupContent(t.hqPopup);
       updateLabelLayer(lang);
@@ -1204,6 +1279,22 @@
       updateRoutePanelButton();
       positionMapCredits();
     }
+
+    function openHelpDialog() {
+      document.getElementById('help-dialog').classList.add('open');
+    }
+
+    function closeHelpDialog() {
+      document.getElementById('help-dialog').classList.remove('open');
+    }
+
+    document.getElementById('help-dialog').addEventListener('click', event => {
+      if (event.target === event.currentTarget) closeHelpDialog();
+    });
+
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') closeHelpDialog();
+    });
 
     // 7. Render Custom Transport Options
     function filterCategory(category, btnElement) {
@@ -1220,8 +1311,6 @@
       map.stop();
       map.closePopup();
       if (category === 'dropoff') {
-        setRoutePanelCollapsed(true);
-        positionMapCredits();
         map.fitBounds(dropoffRoute.getBounds().extend(dropoffCoords), {
           padding: [36, 36], maxZoom: 18, animate: false
         });
@@ -1246,12 +1335,7 @@
         dropoffMarker.setTooltipContent(dropoffNames[currentLang]);
         dropoffMarker.setPopupContent(dropoffNames[currentLang]);
         dropoffLayer.addTo(map);
-        const card = document.createElement('button');
-        card.type = 'button';
-        card.className = 'route-card';
-        card.textContent = dropoffNames[currentLang];
-        card.onclick = () => dropoffMarker.openPopup();
-        container.appendChild(card);
+        // No route list is displayed for the Vehicle / Taxi Drop-off Point tab.
       } else {
         dropoffLayer.remove();
       }
@@ -1470,6 +1554,7 @@
     });
 
     // Initialize default view
+    setLanguage('zh-HK', document.querySelector('.lang-btn.active'));
     renderOptions('mtr', -1);
     setRoutePanelCollapsed(false);
   </script>
